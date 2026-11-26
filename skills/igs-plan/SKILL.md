@@ -13,7 +13,7 @@ Ruang kendali mingguan. Skill lain mengeksekusi; skill ini menentukan apa yang l
 
 ## Input
 
-Baca `~/.claude/instagram-id/voice.md` (atau profil klien agency), `swipe.md`, dan `log.md` jika sudah ada.
+Baca `~/.instagram-id/voice.md` (atau profil klien agency), `swipe.md`, dan `log.md` jika sudah ada.
 - `swipe.md` (dari `/igs-viral`) menentukan formula hook yang terbukti jalan di niche user.
 - `log.md` mencegah pengulangan topik dari 2 minggu terakhir.
 
@@ -76,4 +76,4 @@ INTERAKSI (5 reach / 3 peers / 2 buyers): ...
 Ketik "tulis Selasa" kalau mau langsung dibuatkan skripnya.
 ```
 
-Simpan rencana ke `~/.claude/instagram-id/plan.md`. **Tidak ada penjadwalan atau posting otomatis ke Instagram.**
+Simpan rencana ke `~/.instagram-id/plan.md`. **Tidak ada penjadwalan atau posting otomatis ke Instagram.**

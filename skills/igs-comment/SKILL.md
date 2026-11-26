@@ -62,6 +62,6 @@ Rekomendasi: pakai opsi pertama karena ada angka nyata dan terasa jujur.
 
 ## Mode batch (sesi interaksi harian)
 
-User bisa menempelkan 5–10 ringkasan postingan sekaligus untuk dibuatkan masing-masing 1 komentar siap salin, lalu catat akun yang sudah dikomentari minggu ini di `~/.claude/instagram-id/log.md` agar tidak terlihat spam di akun yang sama tiap hari.
+User bisa menempelkan 5–10 ringkasan postingan sekaligus untuk dibuatkan masing-masing 1 komentar siap salin, lalu catat akun yang sudah dikomentari minggu ini di `~/.instagram-id/log.md` agar tidak terlihat spam di akun yang sama tiap hari.
 
 **Dilarang auto-comment atau memakai bot interaksi.** Skill ini menulis draf; user menyalin dan mem-posting sendiri.

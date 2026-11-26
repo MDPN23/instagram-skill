@@ -15,7 +15,7 @@ Input adalah file tab-separated (TSV) yang kamu kumpulkan secara manual:
 
 Penggunaan:
   python3 swipe.py captured.tsv
-  python3 swipe.py captured.tsv --out ~/.claude/instagram-id/swipe.md
+  python3 swipe.py captured.tsv --out ~/.instagram-id/swipe.md
   python3 swipe.py captured.tsv --json
 """
 

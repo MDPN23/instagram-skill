@@ -16,7 +16,7 @@ Skill riset. Skill lain menulis; skill ini membantu kamu membaca data nyata di n
 Satu skrip Python di folder ini berjalan lokal:
 
 ```bash
-python3 swipe.py captured.tsv --out ~/.claude/instagram-id/swipe.md
+python3 swipe.py captured.tsv --out ~/.instagram-id/swipe.md
 ```
 
 ## Satu prinsip yang membuat riset ini berguna
@@ -67,7 +67,7 @@ account	followers	median	views	hook
 Jalankan:
 
 ```bash
-python3 swipe.py captured.tsv --out ~/.claude/instagram-id/swipe.md
+python3 swipe.py captured.tsv --out ~/.instagram-id/swipe.md
 ```
 
 Skrip akan menghitung kelipatan outlier, mengklasifikasikan formula berdasarkan 26 formula `igs-reel/hooks.json`, menilai skor hook dengan `hookscore.py`, dan membandingkan sepertiga teratas vs terbawah.
@@ -85,6 +85,6 @@ Sebutkan ukuran sampel dengan jujur: 30–40 Reels dari 6+ akun cukup untuk memb
 
 Untuk 3 formula teratas, tulis **versi milik user sendiri** (pakai cerita & angka dari `voice.md`, bukan menyalin topik kompetitor). Siapkan untuk langsung diteruskan ke `/igs-reel`.
 
-Simpan hasil ke `~/.claude/instagram-id/swipe.md` agar otomatis dibaca oleh `/igs-reel` dan `/igs-plan`.
+Simpan hasil ke `~/.instagram-id/swipe.md` agar otomatis dibaca oleh `/igs-reel` dan `/igs-plan`.
 
 **Tidak ada aksi follow, like, scraping, atau posting otomatis di skill ini.**

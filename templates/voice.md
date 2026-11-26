@@ -1,11 +1,11 @@
 # voice.md
 
-Salin file ini ke `~/.claude/instagram-id/voice.md` lalu isi bagian di bawah.
+Salin file ini ke `~/.instagram-id/voice.md` lalu isi bagian di bawah (kompatibel dengan Claude Code, Codex, Gemini, Kimi, dan AI lainnya; fallback `~/.claude/instagram-id/voice.md` juga tetap didukung).
 Setiap skill `igs-*` akan membaca file ini supaya semua skrip, caption, komentar, dan DM terdengar seperti kamu (atau brand klienmu), bukan seperti template AI.
 
 **Khusus Agency / Multi-Akun:**
 Kalau kamu mengelola beberapa akun klien, simpan profil masing-masing di:
-`~/.claude/instagram-id/clients/<nama-klien>.md`
+`~/.instagram-id/clients/<nama-klien>.md`
 Saat memanggil skill, cukup sebutkan: *"pakai profil klien kopi-senja"*.
 
 **Cara paling cepat mengisi (tanpa mikir lama):**

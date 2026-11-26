@@ -37,23 +37,24 @@ Menerjemahkan prompt bahasa Inggris mentah-mentah tidak cukup untuk Instagram In
 
 ---
 
-## Instalasi Cepat
+## Kompatibilitas Multi-AI & Instalasi Cepat
 
-### Opsi 1 — Global di Claude Code (Direkomendasikan)
-```bash
-cp -r skills/igs-* ~/.claude/skills/
-mkdir -p ~/.claude/instagram-id
-cp templates/voice.md ~/.claude/instagram-id/voice.md
-```
+Paket ini mengikuti standar **Open Agent Skills (`SKILL.md` + `AGENTS.md`)** sehingga bisa langsung dipakai di hampir semua AI agent dan model:
 
-### Opsi 2 — Lokal untuk Satu Proyek Saja
-```bash
-mkdir -p .claude/skills
-cp -r skills/igs-* .claude/skills/
-```
+| Platform / AI | Cara Pasang 1 Perintah | Lokasi Skill / Entrypoint |
+| --- | --- | --- |
+| **Semua Platform Sekaligus** | `./install.sh --all` | Claude + Codex + Gemini + Kimi + Universal |
+| **OpenAI Codex CLI** | `./install.sh --codex` | `~/.codex/skills/igs-*` + [AGENTS.md](AGENTS.md) |
+| **Gemini CLI / Antigravity** | `./install.sh --gemini` | `~/.gemini/skills/igs-*` + [GEMINI.md](GEMINI.md) |
+| **Kimi CLI** | `./install.sh --kimi` | `~/.kimi/skills/igs-*` + [AGENTS.md](AGENTS.md) |
+| **Claude Code** | `./install.sh --claude` | `~/.claude/skills/igs-*` + [CLAUDE.md](CLAUDE.md) |
+| **OpenCode / Cursor / Windsurf / Lainnya** | `./install.sh --agents` | `~/.agents/skills/igs-*` + [AGENTS.md](AGENTS.md) |
+| **Lokal per Proyek** | `./install.sh --local` | `./.agents/skills/igs-*` |
+| **Web Chat (ChatGPT, Gemini, Kimi, Claude Web)** | Tanpa install | Salin isi `skills/igs-*/SKILL.md` + `voice.md` ke awal chat |
 
-### Opsi 3 — Tanpa Claude Code (Chat Biasa)
-Salin isi salah satu file `skills/igs-*/SKILL.md` ke awal chat AI-mu. (Kamu tetap bisa memakai 6 skrip Python-nya secara lokal lewat terminal).
+Tambahkan flag `--symlink` (contoh: `./install.sh --all --symlink`) jika ingin skill otomatis ikut ter-update saat `git pull`.
+
+Semua platform berbagi satu folder profil suara universal di **`~/.instagram-id/`** (bisa diubah via env `IGS_HOME`, dan tetap mendukung fallback `~/.claude/instagram-id/`).
 
 👉 **Baru pertama kali pakai?** Baca panduan langkah demi langkah di **[TUTORIAL.md](TUTORIAL.md)**.
 
@@ -80,7 +81,7 @@ python3 skills/igs-human/humanize.py draft.txt --report
 python3 skills/igs-human/detect.py before.txt after.txt
 
 # 6. Urutkan hasil riset manual berdasarkan kelipatan outlier
-python3 skills/igs-viral/swipe.py captured.tsv --out ~/.claude/instagram-id/swipe.md
+python3 skills/igs-viral/swipe.py captured.tsv --out ~/.instagram-id/swipe.md
 ```
 
 ---

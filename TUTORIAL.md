@@ -6,35 +6,46 @@ Ingat prinsip utamanya: **skill ini asisten pribadi, bukan bot.** AI membantu ri
 
 ---
 
-## Langkah 1: Pasang Skill (2 Menit)
+## Langkah 1: Pasang Skill (1 Perintah — Mendukung Semua AI)
 
-Jalankan perintah ini di terminal dari dalam folder repo `instagram-skill`:
+Jalankan installer universal dari dalam folder repo `instagram-skill`:
 
 ```bash
-# Salin semua 13 skill igs-* ke folder global Claude Code
-mkdir -p ~/.claude/skills ~/.claude/instagram-id/clients
-cp -r skills/igs-* ~/.claude/skills/
+chmod +x install.sh
 
-# Salin template profil suara (voice.md)
-cp templates/voice.md ~/.claude/instagram-id/voice.md
+# Pasang ke SEMUA platform sekaligus (Claude, Codex, Gemini, Kimi, Universal)
+./install.sh --all
+
+# Atau pilih platform yang kamu pakai saja:
+./install.sh --codex               # OpenAI Codex CLI (~/.codex/skills/)
+./install.sh --gemini              # Gemini CLI / Antigravity (~/.gemini/skills/)
+./install.sh --kimi                # Kimi CLI (~/.kimi/skills/)
+./install.sh --claude              # Claude Code (~/.claude/skills/)
+./install.sh --agents              # Universal (~/.agents/skills/ — OpenCode, Cursor, Windsurf, dll.)
+./install.sh --all --symlink       # Pakai symlink biar otomatis update saat git pull
 ```
 
-Kalau kamu tidak memakai Claude Code, kamu tetap bisa menyalin isi file `skills/igs-<nama>/SKILL.md` ke chat AI pilihanmu.
+Installer otomatis menyiapkan folder data universal `~/.instagram-id/` dan menyalin template `voice.md` tanpa menimpa file yang sudah ada.
+
+### Pakai di Web Chat (ChatGPT, Gemini Web, Kimi Web, Claude Web, DeepSeek, dll.)
+1. Buka salah satu file `skills/igs-<nama>/SKILL.md` (misal `skills/igs-reel/SKILL.md`).
+2. Salin seluruh isinya + isi `voice.md` kamu, lalu tempel di awal chat baru.
+3. Kirim ide kontenmu seperti biasa. (Untuk cek skor hook/caption/humanizer, kamu tetap bisa menjalankan 6 skrip Python di terminal lokal kapan saja).
 
 ---
 
 ## Langkah 2: Isi `voice.md` (5 Menit — Paling Penting!)
 
-Buka `~/.claude/instagram-id/voice.md` dan isi profilmu. Ini yang membuat semua skrip dan caption tidak terdengar kaku seperti robot.
+Buka `~/.instagram-id/voice.md` dan isi profilmu. File ini dibaca oleh semua AI (Codex, Gemini, Kimi, Claude, dll.) supaya hasilnya tidak terdengar kaku seperti robot.
 
 **Cara paling cepat (tanpa ngetik dari nol):**
 Ambil 3 caption atau transkrip Reels terbaik yang pernah kamu buat, tempel ke chat, lalu bilang:
-> *"Tolong isi `~/.claude/instagram-id/voice.md` saya berdasarkan 3 contoh ini. Panggilan saya pakai aku-kamu, target audiens UMKM kuliner, zona waktu WIB."*
+> *"Tolong isi `~/.instagram-id/voice.md` saya berdasarkan 3 contoh ini. Panggilan saya pakai aku-kamu, target audiens UMKM kuliner, zona waktu WIB."*
 
 ### Tips Khusus Agency (Banyak Akun Klien)
 Simpan profil suara tiap klien di folder terpisah:
-- `~/.claude/instagram-id/clients/kopi-senja.md`
-- `~/.claude/instagram-id/clients/klinik-kulit-aura.md`
+- `~/.instagram-id/clients/kopi-senja.md`
+- `~/.instagram-id/clients/klinik-kulit-aura.md`
 
 Saat membuat konten, cukup tulis:
 > `/igs-reel pakai profil klien kopi-senja: kenapa biji kopi robusta lokal sering diremehkan padahal margin kedainya lebih tinggi`
@@ -52,7 +63,7 @@ Saat membuat konten, cukup tulis:
    ```
    /igs-viral
    ```
-   Hasilnya otomatis tersimpan di `~/.claude/instagram-id/swipe.md` dan dipakai oleh skill lain.
+   Hasilnya otomatis tersimpan di `~/.instagram-id/swipe.md` dan dipakai oleh skill lain.
 
 ### B. Rencana Mingguan (Tiap Minggu Sore / Senin Pagi)
 ```

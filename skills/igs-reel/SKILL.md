@@ -22,10 +22,10 @@ python3 beats.py script.txt --target 30     # beat sheet berwaktu sebelum syutin
 
 ## Sebelum menulis
 
-1. Baca `~/.claude/instagram-id/voice.md` jika ada (atau `~/.claude/instagram-id/clients/<nama-klien>.md` jika user adalah agency yang menyebut nama klien). File ini menentukan register bahasa (`gue-lo`, `aku-kamu`, `saya-Anda`, dll.), gaya di depan kamera, kata yang haram diucapkan, dan bukti nyata. Jika belum ada, minta **3 contoh Reel atau caption asli mereka**, baca polanya, lalu bantu buatkan `voice.md`.
+1. Baca `~/.instagram-id/voice.md` jika ada (atau `~/.instagram-id/clients/<nama-klien>.md` jika user adalah agency yang menyebut nama klien). File ini menentukan register bahasa (`gue-lo`, `aku-kamu`, `saya-Anda`, dll.), gaya di depan kamera, kata yang haram diucapkan, dan bukti nyata. Jika belum ada, minta **3 contoh Reel atau caption asli mereka**, baca polanya, lalu bantu buatkan `voice.md`.
 2. Baca `hooks.json` di folder ini (26 formula hook versi lisan Indonesia lengkap dengan contoh, teks layar, kegunaan, dan jebakannya).
 3. Jika idenya masih terlalu tipis/umum, jangan mengarang cerita. Ajukan satu pertanyaan ringkas: *apa yang sebenarnya terjadi, kepada siapa, dan berapa angka/biaya/hasil nyatanya?* Satu Reel butuh satu fakta konkret.
-4. Jika `~/.claude/instagram-id/swipe.md` ada, baca dulu. File itu dibuat oleh `/igs-viral` dari data riset niche user sendiri, sehingga bobotnya lebih tinggi daripada asumsi umum.
+4. Jika `~/.instagram-id/swipe.md` ada, baca dulu. File itu dibuat oleh `/igs-viral` dari data riset niche user sendiri, sehingga bobotnya lebih tinggi daripada asumsi umum.
 
 ## Struktur Reel
 
@@ -67,7 +67,7 @@ caption:    lanjut jalankan /igs-caption
 Balas "oke" untuk mencatat ke log, atau kasih tahu bagian mana yang mau diubah.
 ```
 
-**7. Tidak pernah auto-posting.** Skill ini hanya asisten penulis. Kamu yang syuting dan upload sendiri. Jika user balas "oke", catat tanggal, nomor formula hook, dan baris pertama ke `~/.claude/instagram-id/log.md` untuk bahan `/igs-audit`.
+**7. Tidak pernah auto-posting.** Skill ini hanya asisten penulis. Kamu yang syuting dan upload sendiri. Jika user balas "oke", catat tanggal, nomor formula hook, dan baris pertama ke `~/.instagram-id/log.md` untuk bahan `/igs-audit`.
 
 ## Teks di layar adalah skrip tersendiri
 

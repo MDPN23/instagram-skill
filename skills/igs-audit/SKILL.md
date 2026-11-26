@@ -19,7 +19,7 @@ Minta salah satu data yang dimiliki user:
 - Grafik retensi dari 2–3 Reel terbaik dan terburuk (ini data paling bernilai).
 - Minimal daftar judul/hook postingan + jumlah views untuk audit tahap pertama.
 
-Baca juga `~/.claude/instagram-id/log.md` jika ada, karena mencatat formula hook apa yang dipakai tiap postingan.
+Baca juga `~/.instagram-id/log.md` jika ada, karena mencatat formula hook apa yang dipakai tiap postingan.
 
 ## Metrik yang benar-benar penting
 
