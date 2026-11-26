@@ -1,0 +1,20 @@
+{
+  "name": "instagram-skill-id",
+  "description": "Tiga belas skill asisten Instagram untuk audiens Indonesia (kreator, bisnis/UMKM, dan agency): Reels dengan 26 formula hook & beat sheet, riset viral berbasis outlier, linter caption 125 karakter, carousel, story, skor profil 100 poin, rencana mingguan, komentar, balasan, DM, repurpose, audit konten, dan humanizer Bahasa Indonesia. 100% assistive, bukan bot auto-post.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Adaptasi Indonesia dari Jake Schincariol (instagram-agent-skill)"
+  },
+  "license": "MIT",
+  "keywords": [
+    "instagram",
+    "indonesia",
+    "reels",
+    "konten",
+    "copywriting",
+    "humanizer",
+    "umkm",
+    "agency",
+    "kreator"
+  ]
+}

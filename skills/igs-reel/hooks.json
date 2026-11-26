@@ -1,0 +1,302 @@
+{
+  "version": "1.0-id",
+  "note": "26 formula hook untuk Instagram Reels audiens Indonesia. Setiap Reel punya DUA hook yang jalan bersamaan dan kalimatnya tidak boleh sama persis: kalimat yang diucapkan (maks ~2 detik) dan teks di layar (dibaca dalam ~1 detik). Setiap formula memiliki template, contoh lisan natural Indonesia, versi on-screen (<=6 kata), kegunaan, jebakan umum, dan regex `match` untuk klasifikasi otomatis di swipe.py. Evaluasi mengikuti urutan `classify_order` dari paling spesifik ke paling umum (case-insensitive).",
+  "rules": [
+    "Tulis kalimat lisan dan teks di layar secara terpisah. Teks di layar harus lebih pendek dan menohok, maksimal 6 kata, tanpa tanda baca berlebihan.",
+    "Langsung masuk tanpa basa-basi. Video dimulai dari kalimat yang biasanya baru kamu ucapkan di detik ke-6.",
+    "Sebut angkanya. 'Banyak banget' atau 'rugi besar' bukan angka; 'Rp 18 juta' atau '3 jam' itu angka.",
+    "Frame pertama juga hook. Wajah diam melotot di detik 0:00 tanpa gerak dan tanpa teks berarti membuang kesempatan.",
+    "Kalau hook-nya bisa dipakai siapa saja di niche-mu, itu belum jadi hook-mu. Masukkan detail yang cuma kamu alami.",
+    "Hook adalah janji. Bayar janjinya sebelum pertengahan video, atau retensi yang sudah kamu beli bakal langsung drop."
+  ],
+  "hooks": [
+    {
+      "id": 1,
+      "name": "Pengakuan Biaya (Cost Confession)",
+      "template": "Gue rugi {nominal nyata} gara-gara {satu kesalahan spesifik}.",
+      "example": "Gue rugi Rp 18 juta gara-gara satu pasal kontrak yang kelewat.",
+      "on_screen": "RUGI 18 JUTA",
+      "best_for": "Membangun trust paling cepat. Penonton suka nonton sampai habis saat kamu jujur soal kesalahanmu sendiri.",
+      "trap": "Biaya palsu atau abstrak. 'Rugi mental' bukan angka dan penonton langsung sadar itu klise.",
+      "match": "(?:rugi|boncos|habis|keluar|bayar|hilang)\\s+(?:duit\\s+)?(?:rp\\.?\\s?\\d|\\d[\\d.,]*\\s*(?:rb|ribu|jt|juta|m\\b|miliar|persen|%))|(?:rp\\.?\\s?\\d|\\d[\\d.,]*\\s*(?:rb|ribu|jt|juta|m\\b))\\s+(?:melayang|hilang|hangus|boncos|rugi)"
+    },
+    {
+      "id": 2,
+      "name": "Perintah Larangan (Negative Command)",
+      "template": "Stop {kebiasaan umum}. Ganti jadi {alternatif konkret}.",
+      "example": "Stop posting tiap hari kalau kontennya asal jadi. Mending 3 kali seminggu tapi balas semua komen di jam pertama.",
+      "on_screen": "STOP POSTING TIAP HARI",
+      "best_for": "Save dan debat di komentar. Kalimat perintah langsung memotong kebiasaan otomatis penonton.",
+      "trap": "Melarang hal yang memang tidak dilakukan siapa-siapa. Kebiasaannya harus yang benar-benar dilakukan audiens.",
+      "match": "^\\s*(?:stop|berhenti|jangan|jgn|plis jangan|tolong jangan)\\b[^.!?]{0,45}"
+    },
+    {
+      "id": 3,
+      "name": "Yang Jarang Dibahas (Nobody Tells You)",
+      "template": "Jarang ada yang bilang kalau {fakta pahit soal hal yang mereka inginkan}.",
+      "example": "Jarang ada yang bilang kalau 30 Reels pertamamu itu memang wajar sepi.",
+      "on_screen": "30 REELS PERTAMA WAJAR SEPI",
+      "best_for": "Menjangkau audiens baru. Memposisikan kamu sebagai orang yang berani ngomong fakta di balik layar.",
+      "trap": "Memilih 'rahasia' yang sebenarnya sudah semua orang tahu. Kalau belum selesai ngomong orang sudah bosan, itu bukan rahasia.",
+      "match": "\\b(?:jarang|nggak|gak|tidak|ga|belum)\\s+(?:banyak\\s+)?(?:ada\\s+)?(?:yang|yg)\\s+(?:bilang|bahas|kasih tahu|ngasih tahu|cerita|ngomong|sadari|tahu)\\b|\\byang (?:jarang|nggak|gak|tidak) (?:orang|banyak orang) (?:bilang|tahu|bahas)\\b"
+    },
+    {
+      "id": 4,
+      "name": "Pengganti Hemat (The Replacement)",
+      "template": "{Alat/cara ini} gantiin {hal mahal} cuma modal {harga}.",
+      "example": "Tools Rp 150 ribu ini gantiin workflow editing yang dulu habis Rp 4 juta sebulan.",
+      "on_screen": "4 JUTA -> 150 RIBU",
+      "best_for": "Demo produk, tools, atau efisiensi bisnis/agency. Selisih harga langsung bekerja sebagai magnet.",
+      "trap": "Melebih-lebihkan. Kalau cuma menggantikan 60% pekerjaan, bilang 60%, kalau tidak kolom komentar yang bakal mengoreksimu.",
+      "match": "\\b(?:gantiin|menggantikan|pengganti)\\b[^.!?]*(?:rp\\.?\\s?\\d|\\d[\\d.,]*\\s*(?:rb|ribu|jt|juta))|\\bdaripada (?:bayar|keluar|sewa|hire)\\b"
+    },
+    {
+      "id": 5,
+      "name": "Pangkas Waktu (Time Collapse)",
+      "template": "Dulu {pekerjaan ini} makan waktu {lama}. Sekarang cukup {sebentar}.",
+      "example": "Dulu bikin proposal klien makan waktu 5 jam. Sekarang beres dalam 20 menit.",
+      "on_screen": "5 JAM -> 20 MENIT",
+      "best_for": "Video proses, tutorial, atau SOP kerja yang hasilnya kecepatan. Langsung kebaca di teks layar.",
+      "trap": "Rasio yang terdengar bohong. '40 jam jadi 4 detik' tetap dianggap clickbait meski benar.",
+      "match": "\\bdulu\\b[^.!?]{0,45}\\b(?:jam|menit|hari|minggu|bulan)\\b[^.!?]*\\bsekarang\\b|\\bdari\\s+\\d+\\s*(?:jam|menit|hari|minggu|bulan)\\s+(?:jadi|ke|cuma)\\s+\\d+\\s*(?:detik|menit|jam|hari)\\b"
+    },
+    {
+      "id": 6,
+      "name": "Bukti Eksperimen (The Receipt)",
+      "template": "Gue coba {aksi} selama {N hari/bulan}. Ini angka aslinya.",
+      "example": "Gue konsisten upload 1 Reel sehari selama 60 hari. Ini efek aslinya ke DM masuk.",
+      "on_screen": "60 HARI. ANGKA ASLI.",
+      "best_for": "Eksperimen atau studi kasus. Wajib tampilkan screen recording dashboard/insight asli.",
+      "trap": "Cuma cerita angka tanpa nunjukin layar bukti. Tanpa screenshot/screen record, itu cuma klaim.",
+      "match": "\\b(?:gue|gw|aku|saya|kami|kita)\\s+(?:coba|lakuin|jalanin|tes|upload|posting|iklan)\\b[^.!?]{0,40}\\bselama\\s+\\d+\\s+(?:hari|minggu|bulan|tahun)\\b|\\bini (?:angka|hasil|data) aslinya\\b"
+    },
+    {
+      "id": 7,
+      "name": "Cara Salah vs Benar (Wrong Way, Right Way)",
+      "template": "Cara kamu {lakuin hal ini} masih keliru, dan wajar sih. Ini benernya.",
+      "example": "Cara kamu nulis caption masih kebalik, dan wajar sih. Instagram cuma nampilin 125 karakter pertama.",
+      "on_screen": "CAPTION KAMU KEPOTONG",
+      "best_for": "Konten edukasi. Bagian 'wajar sih' bikin penonton tidak merasa digurui atau disalahkan.",
+      "trap": "Langsung menyalahkan ('Kamu salah total!'). Penonton malah tersinggung dan swipe.",
+      "match": "\\bkesalahan (?:terbesar|fatal|paling sering|umum|yang sering)\\b|\\bcara (?:kamu|lo|lu|kalian)\\b[^.!?]{0,35}\\b(?:salah|keliru|kebalik)\\b|\\bmasih (?:salah|keliru) (?:pakai|bikin|nulis|atur)\\b"
+    },
+    {
+      "id": 8,
+      "name": "Bocoran Orang Dalam (Insider Leak)",
+      "template": "{N tahun} kerja di {industri}. Ini hal yang nggak pernah dibilang ke klien.",
+      "example": "6 tahun pegang retainer agency. Ini hal yang nggak pernah kita tulis di proposal.",
+      "on_screen": "6 TAHUN DI AGENCY",
+      "best_for": "Membangun otoritas tanpa pamer gelar. Hanya ampuh kalau pengalamannya memang nyata.",
+      "trap": "Janjiin bocoran tapi isinya teori standar Google. Kolom komentar Indonesia paling cepat sadar soal ini.",
+      "match": "\\b\\d+\\s*\\+?\\s*tahun\\s+(?:kerja|pegang|handle|jalanin|jualan|di industri|jadi)\\b|\\b(?:nggak|gak|tidak) pernah (?:dibilang|dibuka|diceritain|dikasih tahu)\\b"
+    },
+    {
+      "id": 9,
+      "name": "Contek Langsung (The Steal)",
+      "template": "Contek {template/skrip} ini. Gue butuh {waktu} buat nemu polanya.",
+      "example": "Contek 4 baris follow-up DM ini. Gue butuh 2 tahun nyoba sampai nemu yang dibales.",
+      "on_screen": "CONTEK TEMPLATE INI",
+      "best_for": "Save dan Share (Send), dua sinyal terkuat algoritma Instagram.",
+      "trap": "Template-nya tidak kelihatan jelas di layar. Kalau tidak bisa di-screenshot, tidak ada yang bisa dicontek.",
+      "match": "^\\s*(?:contek|pakai|ambil|simpan|save|copas)\\s+(?:template|skrip|rumus|pola|kalimat|format|prompt|ini)\\b|\\bini (?:template|skrip|format) persisnya\\b"
+    },
+    {
+      "id": 10,
+      "name": "Kalau Kamu Begini (If This, Then Watch)",
+      "template": "Kalau {situasi spesifik banget}, tonton {durasi} detik ini.",
+      "example": "Kalau Reels kamu views-nya ribuan tapi follower nggak nambah, 40 detik ini jawabannya.",
+      "on_screen": "VIEWS NAIK, FOLLOWER NOL?",
+      "best_for": "Menyaring audiens yang tepat (kualifikasi). Penonton yang bertahan biasanya calon pembeli.",
+      "trap": "Situasi terlalu luas ('Kalau kamu mau sukses'). Itu tidak menyaring siapa pun.",
+      "match": "^\\s*(?:kalau|kalo|kl|buat kamu yang|jika kamu)\\b[^.!?]{5,70}"
+    },
+    {
+      "id": 11,
+      "name": "Daftar + Favorit (Numbered With A Favourite)",
+      "template": "{N} {hal} yang bikin {hasil}. Nomor {k} paling jarang dipakai.",
+      "example": "5 editan caption yang bikin save naik 2 kali lipat. Nomor 4 paling jarang dipakai.",
+      "on_screen": "5 EDIT. #4 PALING AMPUH.",
+      "best_for": "Menjaga retensi sampai tengah video karena penonton penasaran menunggu nomor favoritnya.",
+      "trap": "Angka N lebih dari 7. Penonton tidak percaya kamu punya 10 tips yang semuanya bagus.",
+      "match": "^\\s*(?:ini\\s+)?\\d+\\s+\\w+|\\bnomor\\s+\\d+\\b|\\b(?:tiga|empat|lima|tujuh)\\s+(?:cara|hal|alasan|kesalahan|tips|trik|tanda)\\b"
+    },
+    {
+      "id": 12,
+      "name": "Bantah Keberatan (The Objection)",
+      "template": "\"{Alasan yang sering mereka bilang}.\" Oke, ini versi yang tetap jalan.",
+      "example": "\"Gue nggak pede depan kamera.\" Oke, ini format faceless yang tetap laku jualan.",
+      "on_screen": "\"NGGAK PEDE DEPAN KAMERA\"",
+      "best_for": "Menutup keraguan calon pembeli atau audiens yang masih ragu mulai.",
+      "trap": "Mengarang keberatan sendiri. Ambil kalimat persis dari DM atau kolom komentar audiens.",
+      "match": "^\\s*[\\\"“'][^\\\"”']{5,120}[\\\"”'][,.]?\\s*(?:oke|ok|tenang|nah|ini|gini|santai)"
+    },
+    {
+      "id": 13,
+      "name": "Before-After di Layar (Before And After)",
+      "template": "Ini {kondisi lama}. Ini {kondisi sekarang}. Cuma ubah {1 hal}.",
+      "example": "Ini profil IG klien di bulan Maret. Ini sekarang. Kita cuma ubah baris nama sama 3 pinned post.",
+      "on_screen": "MARET  /  SEKARANG",
+      "best_for": "Desain, profil, produk, renovasi, editing. Potongan visual before/after adalah hook utamanya.",
+      "trap": "Menyebut terlalu banyak perubahan sekaligus. Satu perubahan konkret lebih dipercaya daripada lima.",
+      "match": "\\bini (?:dulu|sebelumnya|tampilan lama)\\b[^.!?]*[.!?]\\s*ini (?:sekarang|hasilnya|sesudahnya)\\b|\\bbefore\\b[^.!?]*\\bafter\\b|\\bsebelum\\b[^.!?]{0,25}\\bsesudah\\b"
+    },
+    {
+      "id": 14,
+      "name": "Panggil Spesifik (The Callout)",
+      "template": "Khusus buat {grup spesifik}: ini yang selama ini kamu lewatin.",
+      "example": "Owner F&B yang omzetnya mentok di 30 juta: ini kebocoran yang paling sering kelewat.",
+      "on_screen": "OWNER F&B OMZET <30JT",
+      "best_for": "Menaikkan share/send karena orang langsung kirim video ke temannya yang masuk kategori itu.",
+      "trap": "Grup terlalu umum ('Buat anak muda' atau 'Buat pebisnis'). Harus sangat spesifik.",
+      "match": "^\\s*(?:khusus|buat|untuk)\\s+(?:para\\s+)?(?:owner|freelancer|kreator|agency|desainer|fotografer|umkm|admin|sosmed|pebisnis|mahasiswa|karyawan|ibu|seller)\\b|^\\s*(?:owner|freelancer|kreator|agency|seller|umkm)[\\w &/]{0,30}[:,-]"
+    },
+    {
+      "id": 15,
+      "name": "Rekor Gagal Dulu (The Flop Record)",
+      "template": "{N} {percobaan} pertamaku sepi semua. Yang ke-{N+1} baru tembus {hasil}.",
+      "example": "47 Reels pertamaku rata-rata cuma 300 views. Yang ke-48 tembus 400 ribu. Satu hal yang gue ubah.",
+      "on_screen": "47 SEPI, KE-48 TEMBUS",
+      "best_for": "Audiens pemula yang sedang putus asa. Komentar biasanya ramai karena merasa relate.",
+      "trap": "Kesimpulannya cuma 'rezeki' atau 'hoki'. Harus jelas apa satu hal yang diubah.",
+      "match": "\\b\\d+\\s+(?:reels?|video|postingan|konten|klien|bulan)\\s+pertama\\b|\\bpertama(?:ku| gue| gw| saya)\\b[^.!?]{0,35}\\b(?:sepi|flop|gagal|boncos)\\b"
+    },
+    {
+      "id": 16,
+      "name": "Pertanyaan Persis Audiens (Verbatim Question)",
+      "template": "\"{Pertanyaan persis seperti yang diketik audiens}\" — hampir tiap minggu ada yang nanya ini.",
+      "example": "\"Kak, gimana cara konsisten posting tanpa burnout?\" Hampir tiap minggu ada yang DM ini.",
+      "on_screen": "DITANYA TIAP MINGGU",
+      "best_for": "SEO pencarian Instagram & konten balas komentar jadi Reel.",
+      "trap": "Mengubah bahasanya jadi terlalu formal. Kekuatan hook ini justru ada di bahasa asli penonton.",
+      "match": "^\\s*[\\\"“']?(?:gimana|bagaimana|kenapa|mengapa|kapan|berapa|apa|apakah|bisa nggak|boleh nggak|mending|lebih bagus)\\b[^?]{3,110}\\?"
+    },
+    {
+      "id": 17,
+      "name": "Adu Langsung (Head To Head)",
+      "template": "{A} lawan {B}. Gue tes dua-duanya {durasi}, hasilnya jomplang banget.",
+      "example": "Carousel lawan Reels. Gue tes dua-duanya 90 hari, hasilnya jomplang banget.",
+      "on_screen": "CAROUSEL vs REELS",
+      "best_for": "Memancing komentar karena penonton biasanya sudah punya kubu masing-masing.",
+      "trap": "Ending diplomatis ('tergantung kebutuhan masing-masing'). Pilih pemenang yang jelas dan jelaskan alasannya.",
+      "match": "\\b(?:vs\\.?|versus|lawan|dibanding|atau)\\b[^.!?]{0,35}\\b(?:bagus|menang|cuan|efektif|jomplang|beda|tes)\\b|\\b(?:vs\\.?|versus)\\b"
+    },
+    {
+      "id": 18,
+      "name": "Langsung Demo (Cold Open Demo)",
+      "template": "{Langsung mulai di tengah aksi.} Liat apa yang kejadian kalau gue lakuin ini.",
+      "example": "Liat apa yang kejadian pas caption kompetitor gue masukin ke skrip ini.",
+      "on_screen": "LIAT HASILNYA",
+      "best_for": "Screen recording, unboxing, masak, desain, atau demo produk. Tanpa intro, tangan sudah bergerak.",
+      "trap": "Hasilnya baru muncul di detik ke-12. Potong langsung ke aksinya, baru jelaskan prosesnya.",
+      "match": "^\\s*(?:liat|lihat|coba liat|coba lihat|perhatiin|tonton)\\s+(?:ini|apa|deh|nih|hasilnya)\\b"
+    },
+    {
+      "id": 19,
+      "name": "Batas Waktu Nyata (The Deadline)",
+      "template": "{Hal penting} berubah mulai {tanggal/momen}. Beresin {aksi} sebelum telat.",
+      "example": "Batas hashtag Instagram sudah dipangkas jadi 5 sejak Desember 2025. Cek template caption kamu sekarang.",
+      "on_screen": "SEBELUM POSTING LAGI",
+      "best_for": "Update fitur platform, momen musiman (Ramadan, Harbolnas, gajian), atau promo terbatas yang nyata.",
+      "trap": "Urgensi palsu. Sekali audiens tahu deadline-nya bohongan, besok-besok tidak ada yang percaya.",
+      "match": "\\bsebelum\\s+(?:kamu|lo|telat|tutup|berubah|ramadan|lebaran|akhir bulan|posting)\\b|\\bberubah (?:mulai|sejak|di)\\b|\\bmulai 20\\d\\d\\b"
+    },
+    {
+      "id": 20,
+      "name": "Izin Melepas Beban (Permission)",
+      "template": "Kamu nggak butuh {hal yang semua orang bilang wajib}.",
+      "example": "Kamu nggak butuh kamera mahal buat mulai. Kamu butuh audio yang jelas.",
+      "on_screen": "NGGAK BUTUH KAMERA MAHAL",
+      "best_for": "Save rate sangat tinggi karena menghapus rasa bersalah/hambatan audiens.",
+      "trap": "Menghapus hambatan tapi tidak memberi pengganti. Kalimat kedua adalah inti videonya.",
+      "match": "\\b(?:kamu|lo|lu|kita|kalian)\\s+(?:nggak|gak|ga|tidak)\\s+(?:butuh|perlu|harus|wajib)\\b"
+    },
+    {
+      "id": 21,
+      "name": "Mulai di Tengah Kalimat (Mid-Sentence Start)",
+      "template": "...dan di situ kliennya langsung minta refund. Padahal 3 hari sebelumnya udah ACC.",
+      "example": "...dan pas gue buka DM, akunnya langsung di-restrict. Gara-gara satu tool auto-DM.",
+      "on_screen": "DIA MINTA REFUND",
+      "best_for": "Storytelling. Penonton merasa datang telat di tengah cerita seru sehingga refleks bertahan.",
+      "trap": "Lupa menjelaskan konteksnya. Beri konteks sebelum detik ke-8 biar tidak membingungkan.",
+      "match": "^\\s*(?:\\.\\.\\.|…)|^\\s*(?:dan di situ|terus tiba-tiba|eh tiba-tiba|pas banget)\\b"
+    },
+    {
+      "id": 22,
+      "name": "Balikkan Mitos (Contrarian Flip)",
+      "template": "{Keyakinan populer, dibalik total.}",
+      "example": "Posting tiap hari justru bikin engagement kamu turun.",
+      "on_screen": "POSTING TIAP HARI = TURUN",
+      "best_for": "Komentar dan diskusi. Penonton berhenti untuk memastikan mereka tidak salah dengar.",
+      "trap": "Membalikkan hal yang tidak dipercaya siapa-siapa. Premis aslinya harus sesuatu yang umum diyakini.",
+      "match": "\\bjustru\\s+(?:bikin|membuat|merusak|menurunkan|bukan|salah|lebih)\\b|\\b(?:overrated|underrated|mitos|bohong banget)\\b"
+    },
+    {
+      "id": 23,
+      "name": "Statistik Mengejutkan (The Statistic)",
+      "template": "{N}% dari {grup} ternyata {fakta mengejutkan}.",
+      "example": "72% penonton Reels nonton 3 detik pertama dalam keadaan mute.",
+      "on_screen": "72% NONTON TANPA SUARA",
+      "best_for": "Share/Send. Angka mengejutkan gampang diceritakan ulang ke teman atau tim.",
+      "trap": "Statistik ngarang tanpa sumber. Sebut sumber atau konteks datanya di dalam video.",
+      "match": "^\\s*\\d[\\d.,]*\\s*(?:%|persen)|\\b\\d[\\d.,]*\\s*(?:%|persen)\\s+(?:dari|orang|penonton|bisnis|umkm|kreator|klien)\\b"
+    },
+    {
+      "id": 24,
+      "name": "Tunjukkan Bendanya (The Reveal)",
+      "template": "Ini {produk/fitur baru}, dan dia beresin satu hal yang paling bikin kesel.",
+      "example": "Ini mic clip-on Rp 200 ribuan yang akhirnya nggak bikin suara jadi cempreng.",
+      "on_screen": "MIC 200 RIBUAN BARU",
+      "best_for": "Review produk fisik, kemasan UMKM, atau fitur aplikasi. Visual bendanya adalah hook.",
+      "trap": "Cuma pamer produk tanpa menyebut masalah apa yang selesai. Tanpa masalah, itu cuma iklan biasa.",
+      "match": "^\\s*(?:nah,?|jadi,?)?\\s*ini\\s+(?:dia\\s+)?(?:fitur|produk|alat|mic|kamera|tools?|aplikasi|menu|varian)\\s+(?:baru|terbaru|andalan)\\b"
+    },
+    {
+      "id": 25,
+      "name": "Hasil Orang Lain (Someone Else's Result)",
+      "template": "Ada satu {profil orang/brand} yang berhasil {hasil konkret} dalam {waktu}.",
+      "example": "Ada satu brand kopi lokal di Bandung yang tembus 500 orderan sehari cuma dari konten behind-the-scenes.",
+      "on_screen": "500 ORDER/HARI DARI BTS",
+      "best_for": "Studi kasus saat kamu belum punya angka pribadimu sendiri. Boleh pakai cerita pihak ketiga asal nyata.",
+      "trap": "Cerita tanpa nama/konteks yang bisa diverifikasi. Cerita anonim terlalu mudah dianggap karangan.",
+      "match": "\\bada (?:satu|seorang|1)\\s+(?:brand|kreator|owner|klien|umkm|toko|orang|agency|freelancer|teman)\\b"
+    },
+    {
+      "id": 26,
+      "name": "Superlatif Tajam (The Superlative)",
+      "template": "Cara paling {cepat/murah/efektif} buat {hasil} itu sebenarnya {jawaban konkret}.",
+      "example": "Cara paling cepat naikin follower bukan gonta-ganti audio viral, tapi beresin 3 pinned post.",
+      "on_screen": "CARA PALING CEPAT",
+      "best_for": "Video satu klaim tanpa cerita panjang. Paling sering dipakai dan paling mudah jatuh jadi klise.",
+      "trap": "Jawaban lembek seperti 'konsisten' atau 'kerja keras'. Penonton bakal langsung swipe.",
+      "match": "^\\s*(?:cara|alasan|kesalahan|hal|trik|strategi)\\s+(?:paling|tercepat|termurah|terbesar|terbaik|terburuk|nomor satu|#1)\\b|\\bpaling (?:cepat|gampang|murah|ampuh|penting|fatal) (?:buat|untuk)\\b"
+    }
+  ],
+  "classify_order": [
+    1,
+    23,
+    5,
+    4,
+    3,
+    15,
+    20,
+    7,
+    9,
+    26,
+    25,
+    24,
+    18,
+    17,
+    8,
+    6,
+    16,
+    12,
+    10,
+    2,
+    13,
+    19,
+    21,
+    22,
+    11,
+    14
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "instagram-skill-id",
+  "description": "Paket 13 skill asisten Instagram (igs-*) khusus audiens Indonesia untuk kreator, bisnis/UMKM, dan agency.",
+  "owner": {
+    "name": "Instagram Skill Indonesia"
+  },
+  "plugins": [
+    {
+      "name": "instagram-skill-id",
+      "description": "Tiga belas skill asisten Instagram (igs-*) untuk audiens Indonesia, lengkap dengan penilai hook, beat sheet, linter caption, riset outlier, dan humanizer Bahasa Indonesia.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

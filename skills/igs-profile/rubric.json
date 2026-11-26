@@ -1,0 +1,79 @@
+{
+  "version": "1.0-id",
+  "total": 100,
+  "note": "Dua belas komponen penilaian profil Instagram (total 100 poin). Nilai dengan jujur — skor yang terlalu baik hati tidak membantu siapa pun. Sebagian besar profil di audit pertama mendarat di angka 30-50. Bobotnya sengaja berat di Name Field, baris pertama bio, dan 3 Pinned Post karena itulah yang dilihat orang asing dalam 3 detik pertama setelah datang dari satu Reel.",
+  "items": [
+    {
+      "id": "name_field",
+      "points": 12,
+      "full_marks": "Baris Nama (maks 30 karakter, teks tebal di bawah foto, bukan @handle) memuat nama + profesi/kata kunci yang dicari orang: 'Raka | Desain Kemasan UMKM' atau 'Kopi Senja | Roastery Bandung'. Kolom ini diindeks pencarian Instagram.",
+      "common_fail": "Cuma nama pribadi, nama brand tanpa konteks, atau penuh simbol/emoji."
+    },
+    {
+      "id": "bio_first_line",
+      "points": 12,
+      "full_marks": "Baris pertama langsung menyebut untuk siapa akun ini dan perubahan apa yang mereka dapat, pakai bahasa audiens. Bukan daftar jabatan atau kata sifat yang dipisah garis miring.",
+      "common_fail": "'Entrepreneur | Coffee Lover | Proud Mom | DM for Collab'."
+    },
+    {
+      "id": "bio_body",
+      "points": 8,
+      "full_marks": "Sisa 150 karakter bio berisi 1 bukti nyata (angka/klien/lokasi) atau 1 penawaran jelas, dan enak dibaca sebagai kalimat pendek bukan tumpukan kata kunci.",
+      "common_fail": "Tumpukan hashtag di bio, jargon kosong, atau dibiarkan kosong melompong."
+    },
+    {
+      "id": "pinned_three",
+      "points": 10,
+      "full_marks": "Tiga postingan di-pin di atas grid dengan tiga tugas berbeda: (1) bukti hasil/studi kasus terbaik, (2) penjelasan penawaran/produk/cara kerja paling jelas, (3) perkenalan akun/founder. Bukan 3 post paling viral secara acak.",
+      "common_fail": "Tidak ada yang di-pin, sehingga bagian atas grid cuma menampilkan postingan terakhir yang bisa jadi kurang relevan."
+    },
+    {
+      "id": "link",
+      "points": 8,
+      "full_marks": "Satu tujuan utama yang nyambung langsung dengan janji di baris terakhir bio (misal langsung ke WhatsApp order, katalog, atau halaman penawaran). Maksimal 2 link; lebih dari itu jadi daftar menu yang menurunkan konversi.",
+      "common_fail": "Linktree/Lynk.id dengan 12 tombol tanpa prioritas, link mati, atau tidak ada link sama sekali."
+    },
+    {
+      "id": "highlights",
+      "points": 8,
+      "full_marks": "Empat sampai enam Highlight yang dinamai sesuai pertanyaan calon pembeli/follower: Pricelist, Testimoni, Cara Order, Portofolio, Tentang Kami. Cover rapi dan isinya masih relevan (tidak ada promo 2 tahun lalu di paling depan).",
+      "common_fail": "'Random', 'Daily', 'Me', '2022', atau 15 Highlight berantakan tanpa urutan."
+    },
+    {
+      "id": "grid_legibility",
+      "points": 8,
+      "full_marks": "Sembilan cover teratas bisa dibaca jelas dalam ukuran thumbnail dan langsung menjelaskan isi akun tanpa perlu diklik satu per satu. Cover Reel dipilih sengaja, bukan dibiarkan frame pertama yang blur.",
+      "common_fail": "Sembilan cover wajah lagi mangap tengah kalimat tanpa judul teks sama sekali."
+    },
+    {
+      "id": "photo",
+      "points": 6,
+      "full_marks": "Untuk personal brand: wajah memenuhi ~60% lingkaran, terang, kontak mata jelas, background bersih. Untuk bisnis/agency: logo kontras tinggi yang tetap terbaca jelas di ukuran lingkaran 40 piksel.",
+      "common_fail": "Foto seluruh badan dari jauh, logo bertuliskan teks super kecil yang jadi buram, atau foto gelap."
+    },
+    {
+      "id": "handle",
+      "points": 6,
+      "full_marks": "Mudah dibaca, gampang dieja saat disebut lisan, dan konsisten dengan platform lain. Tidak penuh underscore beruntun atau angka pengganti huruf.",
+      "common_fail": "Handle seperti @kopi__senja_official_id99 yang bikin orang salah ketik saat nyari."
+    },
+    {
+      "id": "category_contact",
+      "points": 6,
+      "full_marks": "Akun Profesional (Creator/Business) dengan kategori yang sesuai, plus tombol kontak aktif (WhatsApp/Email/Alamat untuk bisnis lokal) yang benar-benar dibalas.",
+      "common_fail": "Masih akun Pribadi sehingga tidak punya Insight dan tidak ada tombol kontak."
+    },
+    {
+      "id": "recent_activity",
+      "points": 10,
+      "full_marks": "Ada postingan dalam 7 hari terakhir dan komentar di postingan terbaru dibalas. Akun yang terakhir posting 2 bulan lalu langsung dianggap tutup oleh calon pembeli.",
+      "common_fail": "Kosong berminggu-minggu, atau banyak komentar pertanyaan harga/info yang dicuekin."
+    },
+    {
+      "id": "story_presence",
+      "points": 6,
+      "full_marks": "Ada lingkaran Story aktif hari ini atau hampir setiap hari. Di Instagram Indonesia, lingkaran Story aktif adalah tanda paling cepat bahwa akun/toko ini hidup dan bisa dihubungi.",
+      "common_fail": "Tidak pernah ada lingkaran Story."
+    }
+  ]
+}

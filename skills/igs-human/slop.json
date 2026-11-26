@@ -1,0 +1,223 @@
+{
+  "version": "1.0-id",
+  "note": "Kamus pembersihan untuk humanize.py dan detect.py versi Bahasa Indonesia. Pengganti menggunakan bahasa Indonesia yang natural dan lisan. Bagian akhir khusus klise Instagram Indonesia (caption & voiceover). Bebas diedit sesuai gaya bahasa di voice.md.",
+  "invisible": [
+    { "cp": "U+200B", "name": "ZERO WIDTH SPACE", "action": "delete" },
+    { "cp": "U+200C", "name": "ZERO WIDTH NON-JOINER", "action": "delete" },
+    { "cp": "U+200D", "name": "ZERO WIDTH JOINER", "action": "delete" },
+    { "cp": "U+2060", "name": "WORD JOINER", "action": "delete" },
+    { "cp": "U+FEFF", "name": "ZERO WIDTH NO-BREAK SPACE / BOM", "action": "delete" },
+    { "cp": "U+00AD", "name": "SOFT HYPHEN", "action": "delete" },
+    { "cp": "U+180E", "name": "MONGOLIAN VOWEL SEPARATOR", "action": "delete" },
+    { "cp": "U+061C", "name": "ARABIC LETTER MARK", "action": "delete" },
+    { "cp": "U+200E", "name": "LEFT-TO-RIGHT MARK", "action": "delete" },
+    { "cp": "U+200F", "name": "RIGHT-TO-LEFT MARK", "action": "delete" },
+    { "cp": "U+E0000-U+E007F", "name": "TAG CHARACTERS (invisible ASCII smuggling)", "action": "delete" },
+    { "cp": "U+00A0", "name": "NO-BREAK SPACE", "action": "space" },
+    { "cp": "U+202F", "name": "NARROW NO-BREAK SPACE", "action": "space" },
+    { "cp": "U+2009", "name": "THIN SPACE", "action": "space" },
+    { "cp": "U+2007", "name": "FIGURE SPACE", "action": "space" },
+    { "cp": "U+2003", "name": "EM SPACE", "action": "space" },
+    { "cp": "U+2002", "name": "EN SPACE", "action": "space" },
+    { "cp": "U+2063", "name": "INVISIBLE SEPARATOR", "action": "delete" }
+  ],
+  "typographic": [
+    { "from": "—", "name": "EM DASH", "to": ", " },
+    { "from": "–", "name": "EN DASH", "to": "-" },
+    { "from": "‘", "name": "LEFT SINGLE QUOTE", "to": "'" },
+    { "from": "’", "name": "RIGHT SINGLE QUOTE", "to": "'" },
+    { "from": "“", "name": "LEFT DOUBLE QUOTE", "to": "\"" },
+    { "from": "”", "name": "RIGHT DOUBLE QUOTE", "to": "\"" },
+    { "from": "…", "name": "ELLIPSIS", "to": "..." },
+    { "from": "•", "name": "BULLET", "to": "-" },
+    { "from": "▪", "name": "SMALL SQUARE", "to": "-" },
+    { "from": "▸", "name": "RIGHT TRIANGLE", "to": "-" },
+    { "from": "→", "name": "RIGHT ARROW", "to": "->" }
+  ],
+  "words": [
+    { "find": "krusial", "replace": "penting", "family": "ai-indo" },
+    { "find": "esensial", "replace": "penting", "family": "ai-indo" },
+    { "find": "optimalisasi", "replace": "perbaikan", "family": "ai-indo" },
+    { "find": "mengoptimalkan", "replace": "memaksimalkan", "family": "ai-indo" },
+    { "find": "signifikan", "replace": "besar", "family": "ai-indo" },
+    { "find": "komprehensif", "replace": "lengkap", "family": "ai-indo" },
+    { "find": "holistik", "replace": "menyeluruh", "family": "ai-indo" },
+    { "find": "transformasi", "replace": "perubahan", "family": "ai-indo" },
+    { "find": "transformatif", "replace": "mengubah hasil", "family": "ai-indo" },
+    { "find": "revolusioner", "replace": "baru", "family": "ai-indo" },
+    { "find": "inovatif", "replace": "baru", "family": "ai-indo" },
+    { "find": "dinamis", "replace": "cepat berubah", "family": "ai-indo" },
+    { "find": "lanskap", "replace": "dunia", "family": "ai-indo" },
+    { "find": "ekosistem", "replace": "lingkungan", "family": "ai-indo" },
+    { "find": "sinergi", "replace": "kerja sama", "family": "ai-indo" },
+    { "find": "eksklusif", "replace": "khusus", "family": "ai-indo" },
+    { "find": "fundamental", "replace": "dasar", "family": "ai-indo" },
+    { "find": "esensi", "replace": "inti", "family": "ai-indo" },
+    { "find": "paradigma", "replace": "pola pikir", "family": "ai-indo" },
+    { "find": "katalisator", "replace": "pemicu", "family": "ai-indo" },
+    { "find": "navigasi", "replace": "jalani", "family": "ai-indo" },
+    { "find": "menavigasi", "replace": "menjalani", "family": "ai-indo" },
+    { "find": "memanfaatkan", "replace": "pakai", "family": "ai-indo" },
+    { "find": "mengimplementasikan", "replace": "menerapkan", "family": "ai-indo" },
+    { "find": "implementasi", "replace": "penerapan", "family": "ai-indo" },
+    { "find": "eksponensial", "replace": "drastis", "family": "ai-indo" },
+    { "find": "substansial", "replace": "besar", "family": "ai-indo" },
+    { "find": "tak terbantahkan", "replace": "jelas", "family": "ai-indo" },
+    { "find": "luar biasa", "replace": "bagus", "family": "ai-indo" },
+    { "find": "menakjubkan", "replace": "keren", "family": "ai-indo" },
+    { "find": "delve", "replace": "bahas", "family": "ai-en" },
+    { "find": "leverage", "replace": "pakai", "family": "ai-en" },
+    { "find": "seamless", "replace": "lancar", "family": "ai-en" },
+    { "find": "robust", "replace": "kuat", "family": "ai-en" },
+    { "find": "game changer", "replace": "ngaruh banget", "family": "ai-en" },
+    { "find": "game-changer", "replace": "ngaruh banget", "family": "ai-en" },
+    { "find": "mindblowing", "replace": "bikin kaget", "family": "ai-en" },
+    { "find": "mind-blowing", "replace": "bikin kaget", "family": "ai-en" }
+  ],
+  "phrases": [
+    { "find": "di era digital saat ini", "replace": "sekarang", "family": "openers" },
+    { "find": "di era digital yang serba cepat ini", "replace": "sekarang", "family": "openers" },
+    { "find": "di dunia yang serba cepat saat ini", "replace": "sekarang", "family": "openers" },
+    { "find": "dalam lanskap digital saat ini", "replace": "sekarang", "family": "openers" },
+    { "find": "perlu diingat bahwa", "replace": "", "family": "hedges" },
+    { "find": "penting untuk dicatat bahwa", "replace": "", "family": "hedges" },
+    { "find": "penting untuk dipahami bahwa", "replace": "", "family": "hedges" },
+    { "find": "tidak dapat dipungkiri bahwa", "replace": "jelas", "family": "hedges" },
+    { "find": "pada dasarnya", "replace": "intinya", "family": "hedges" },
+    { "find": "dengan kata lain", "replace": "artinya", "family": "transitions" },
+    { "find": "oleh karena itu", "replace": "makanya", "family": "transitions" },
+    { "find": "di sisi lain", "replace": "tapi", "family": "transitions" },
+    { "find": "lebih dari itu", "replace": "selain itu", "family": "transitions" },
+    { "find": "tidak hanya itu", "replace": "selain itu", "family": "transitions" },
+    { "find": "sebagai kesimpulan", "replace": "intinya", "family": "closers" },
+    { "find": "kesimpulannya adalah", "replace": "intinya", "family": "closers" },
+    { "find": "mari kita simak", "replace": "", "family": "ig-cliche" },
+    { "find": "yuk kita simak", "replace": "", "family": "ig-cliche" },
+    { "find": "yuk simak bersama", "replace": "", "family": "ig-cliche" },
+    { "find": "simak sampai habis ya", "replace": "", "family": "ig-cliche" },
+    { "find": "simak sampai habis", "replace": "", "family": "ig-cliche" },
+    { "find": "tonton sampai habis ya", "replace": "", "family": "ig-cliche" },
+    { "find": "tonton sampai habis", "replace": "", "family": "ig-cliche" },
+    { "find": "jangan di skip", "replace": "", "family": "ig-cliche" },
+    { "find": "jangan di-skip", "replace": "", "family": "ig-cliche" },
+    { "find": "stop scrolling", "replace": "", "family": "ig-cliche" },
+    { "find": "halo semuanya", "replace": "", "family": "ig-cliche" },
+    { "find": "halo guys", "replace": "", "family": "ig-cliche" },
+    { "find": "hai guys", "replace": "", "family": "ig-cliche" },
+    { "find": "selamat datang kembali", "replace": "", "family": "ig-cliche" },
+    { "find": "di video kali ini", "replace": "", "family": "ig-cliche" },
+    { "find": "pada kesempatan kali ini", "replace": "", "family": "ig-cliche" },
+    { "find": "jangan lupa like, komen, dan share", "replace": "", "family": "ig-cliche" },
+    { "find": "jangan lupa like komen dan share", "replace": "", "family": "ig-cliche" },
+    { "find": "jangan lupa follow untuk tips lainnya", "replace": "", "family": "ig-cliche" },
+    { "find": "follow untuk info menarik lainnya", "replace": "", "family": "ig-cliche" },
+    { "find": "follow untuk tips bermanfaat lainnya", "replace": "", "family": "ig-cliche" },
+    { "find": "tag teman kamu yang butuh ini", "replace": "", "family": "ig-cliche" },
+    { "find": "tag temen kamu yang butuh ini", "replace": "", "family": "ig-cliche" },
+    { "find": "tulis pendapatmu di kolom komentar", "replace": "", "family": "ig-cliche" },
+    { "find": "semoga bermanfaat ya", "replace": "", "family": "ig-cliche" },
+    { "find": "semoga bermanfaat", "replace": "", "family": "ig-cliche" },
+    { "find": "rahasia sukses", "replace": "cara kerja", "family": "ig-cliche" },
+    { "find": "kunci kesuksesan", "replace": "faktor utama", "family": "ig-cliche" },
+    { "find": "algoritma sangat menyukai", "replace": "Instagram mendorong", "family": "ig-cliche" },
+    { "find": "kalahkan algoritma", "replace": "naikin jangkauan", "family": "ig-cliche" },
+    { "find": "viral dalam semalam", "replace": "naik cepat", "family": "ig-cliche" },
+    { "find": "tingkatkan performa bisnis anda", "replace": "bikin penjualan naik", "family": "ai-indo" },
+    { "find": "membawa bisnis anda ke level berikutnya", "replace": "bikin bisnis makin jalan", "family": "ai-indo" },
+    { "find": "bukan rahasia lagi bahwa", "replace": "", "family": "openers" },
+    { "find": "pernahkah anda merasa", "replace": "pernah nggak sih", "family": "openers" },
+    { "find": "apakah anda tahu bahwa", "replace": "", "family": "openers" }
+  ],
+  "structures": [
+    {
+      "id": "bukan-sekadar",
+      "regex": "(?i)\\bbukan (?:hanya|cuma|sekadar|sekedar) [^.!?\\n]{2,60}[,.]?\\s*(?:tapi|tetapi|melainkan)\\b",
+      "name": "Pola \"Bukan sekadar X, tapi Y\"",
+      "fix": "Langsung sebut Y yang benar-benar kamu maksud. Hapus kalimat pengantar X."
+    },
+    {
+      "id": "tidak-hanya",
+      "regex": "(?i)\\btidak hanya\\b[^.!?\\n]{2,80}\\b(?:tetapi juga|tapi juga|melainkan juga)\\b",
+      "name": "Pola \"Tidak hanya X, tetapi juga Y\"",
+      "fix": "Pecah jadi dua kalimat pendek atau buang bagian yang lebih lemah."
+    },
+    {
+      "id": "ini-bukan-soal",
+      "regex": "(?i)\\bini bukan (?:soal|tentang) [^.!?\\n]{2,60}[.!,]\\s*(?:ini|tapi) (?:soal|tentang)\\b",
+      "name": "Pola \"Ini bukan soal X. Ini soal Y.\"",
+      "fix": "Langsung mulai dari Y. Pola pembalikan seperti ini sangat khas tulisan AI."
+    },
+    {
+      "id": "retoris-satu-baris",
+      "regex": "(?i)^\\s*(?:hasilnya|alasannya|rahasianya|fakta menariknya|bagian terbaiknya)\\?\\s*$",
+      "name": "Baris pertanyaan retoris satu kata (\"Hasilnya?\")",
+      "fix": "Langsung tulis jawabannya menyambung di kalimat, jangan dibuat dramatis."
+    },
+    {
+      "id": "triad",
+      "regex": "(?i)\\b\\w+, \\w+, dan \\w+\\.",
+      "name": "Pola tiga kata sejajar (rule-of-three)",
+      "fix": "Pakai dua hal saja atau empat. Pola tiga serangkai adalah ritme default AI."
+    },
+    {
+      "id": "emoji-ai",
+      "regex": "[\\U0001F680\\U0001F525\\U0001F4A1\\u2728\\U0001F3AF]",
+      "name": "Emoji klise AI (roket / api / lampu / kilau / target)",
+      "fix": "Maksimal 1 emoji kalau benar-benar perlu, dan hindari lima emoji klise ini."
+    },
+    {
+      "id": "hashtag-wall",
+      "regex": "(?:#\\w+[ \\t]*){6,}",
+      "name": "Tumpukan hashtag (6+)",
+      "fix": "Batas resmi Instagram sejak Desember 2025 maksimal 5 hashtag spesifik per post."
+    },
+    {
+      "id": "as-an-ai",
+      "regex": "(?i)\\bsebagai (?:ai|kecerdasan buatan|model bahasa)\\b|\\bas an ai\\b",
+      "name": "Referensi diri sebagai AI",
+      "fix": "Hapus kalimatnya."
+    },
+    {
+      "id": "penutup-esai",
+      "regex": "(?i)^\\s*(?:kesimpulannya|sebagai penutup|pada akhirnya|ringkasnya)\\b",
+      "name": "Pembuka paragraf ala esai sekolah",
+      "fix": "Postingan Instagram tidak butuh paragraf kesimpulan. Langsung tutup dengan CTA atau kalimat penegas."
+    },
+    {
+      "id": "engagement-bait",
+      "regex": "(?i)\\b(?:setuju\\?|menurutmu gimana\\?|siapa nih yang sama\\?|relate nggak\\?)\\s*$",
+      "name": "Pancingan komentar generik",
+      "fix": "Tanyakan satu pertanyaan spesifik yang cuma nyambung dengan isi postingan di atasnya."
+    },
+    {
+      "id": "stop-scroll",
+      "regex": "(?im)^\\s*(?:stop scrolling|jangan di-?skip|tunggu dulu,? jangan skip)\\b",
+      "name": "Pembuka \"Jangan di-skip\" / \"Stop scrolling\"",
+      "fix": "Yang bikin orang berhenti itu klaimnya, bukan permohonan supaya mereka berhenti."
+    },
+    {
+      "id": "video-preamble",
+      "regex": "(?i)\\b(?:di video kali ini|hari ini (?:gue|aku|saya) mau (?:bahas|kasih tahu|sharing)|kali ini kita akan membahas)\\b",
+      "name": "Pengantar video (\"Di video kali ini aku mau bahas...\")",
+      "fix": "Hapus pengantarnya dan langsung mulai dari inti/payoff. Dua detik pertama menentukan segalanya."
+    },
+    {
+      "id": "emoji-bullets",
+      "regex": "(?m)^\\s*[\\U0001F300-\\U0001FAFF✅➡⬅✔✨]\\s*\\S",
+      "name": "Daftar poin pakai emoji",
+      "fix": "Ganti dengan tanda strip (-) atau angka (1, 2, 3). Bullet emoji terlihat sangat template."
+    },
+    {
+      "id": "caps-shout",
+      "regex": "\\b[A-Z]{3,}\\b(?:\\s+\\b[A-Z]{3,}\\b){2,}",
+      "name": "Tiga kata huruf kapital beruntun",
+      "fix": "Huruf kapital itu penekanan, bukan stabilo. Maksimal 1 kata untuk kata kunci."
+    },
+    {
+      "id": "follow-bait",
+      "regex": "(?i)\\b(?:jangan lupa (?:like|follow|komen|save|share)|follow (?:untuk|buat) (?:tips|info|konten)|tag tem[ae]n kamu)\\b",
+      "name": "CTA refleks borongan (like, komen, share, follow)",
+      "fix": "Pilih SATU aksi saja yang paling layak untuk postingan ini."
+    }
+  ]
+}
